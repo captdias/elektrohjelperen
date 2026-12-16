@@ -1,0 +1,6 @@
+{
+  "name": "ElektroTrig",
+  "description": "Interaktiv visuell læringsapp for trigonometri og effekttrekanten for VG1 og VG2 Elektro.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
