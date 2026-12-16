@@ -115,15 +115,15 @@ export default function Tab1Triangle({
   const maxBar = Math.max(hypotenuse, oppLength, adjLength, 1);
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
       {/* Left / Main Visual Stage (7 cols) */}
-      <div className="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-5 sm:p-6">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-slate-100">
+      <div className="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-3.5 sm:p-6">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4 pb-4 border-b border-slate-100">
           <div>
-            <h2 className="text-xl font-bold text-slate-900">
+            <h2 className="text-lg sm:text-xl font-bold text-slate-900">
               Se trekanten fra vinkel {viewFrom}
             </h2>
-            <p className="text-sm text-slate-600 mt-0.5">
+            <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
               Øyet ser rett mot <span className="font-semibold text-emerald-700">Motstående</span>, mens{' '}
               <span className="font-semibold text-orange-700">Hosliggende</span> ligger inntil øyet.
             </p>
@@ -132,7 +132,7 @@ export default function Tab1Triangle({
           <button
             type="button"
             onClick={() => setViewFrom((prev) => (prev === 'A' ? 'B' : 'A'))}
-            className="inline-flex items-center justify-center gap-2.5 px-4 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white text-sm font-semibold transition-all cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 min-h-[44px] px-4 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white text-sm font-semibold transition-all cursor-pointer whitespace-normal sm:whitespace-nowrap text-center leading-snug shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900"
           >
             <ArrowLeftRight className="w-4 h-4 shrink-0" />
             <span>Bytt hvilken vinkel vi ser fra (vinkel A / vinkel B)</span>
@@ -497,7 +497,7 @@ export default function Tab1Triangle({
 
       {/* Right Column: Color-Coded Formulas + Visual Ratio Bars (5 cols) */}
       <div className="lg:col-span-5 space-y-4">
-        <div className="bg-white border border-slate-200 rounded-xl p-5">
+        <div className="bg-white border border-slate-200 rounded-xl p-3.5 sm:p-5">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
               <h3 className="text-lg font-bold text-slate-900">
@@ -505,7 +505,7 @@ export default function Tab1Triangle({
                   ? 'Formlene med farger og tall'
                   : 'Invers trigonometri (finn vinkelen)'}
               </h3>
-              <p className="text-sm text-slate-600 mt-0.5">
+              <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
                 {formulaMode === 'standard'
                   ? 'Tallene i brøken har samme farge som sidene i trekanten.'
                   : 'Når du kjenner to sider, går du baklengs (sin⁻¹, cos⁻¹, tan⁻¹) for å finne vinkelen.'}
@@ -513,11 +513,11 @@ export default function Tab1Triangle({
             </div>
           </div>
 
-          <div className="mt-3 inline-flex items-center p-1 bg-slate-100 rounded-lg border border-slate-200 w-full">
+          <div className="mt-3 inline-flex items-stretch p-1 bg-slate-100 rounded-lg border border-slate-200 w-full gap-1">
             <button
               type="button"
               onClick={() => setFormulaMode('standard')}
-              className={`flex-1 px-3 py-1.5 rounded-md text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap ${
+              className={`flex-1 min-h-[44px] px-2.5 sm:px-3 py-1.5 rounded-md text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-normal leading-tight text-center ${
                 formulaMode === 'standard'
                   ? 'bg-white text-slate-900 shadow-xs'
                   : 'text-slate-600 hover:text-slate-900'
@@ -528,7 +528,7 @@ export default function Tab1Triangle({
             <button
               type="button"
               onClick={() => setFormulaMode('inverse')}
-              className={`flex-1 px-3 py-1.5 rounded-md text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap ${
+              className={`flex-1 min-h-[44px] px-2.5 sm:px-3 py-1.5 rounded-md text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-normal leading-tight text-center ${
                 formulaMode === 'inverse'
                   ? 'bg-purple-700 text-white shadow-xs'
                   : 'text-slate-600 hover:text-slate-900'
@@ -574,7 +574,7 @@ export default function Tab1Triangle({
               {/* Visual Ratio Bar */}
               <div className="mt-3 space-y-1.5">
                 <div className="flex items-center gap-2 text-xs">
-                  <span className="w-24 text-emerald-700 font-semibold shrink-0">Motstående</span>
+                  <span className="w-20 sm:w-24 text-emerald-700 font-semibold shrink-0">Motstående</span>
                   <div className="flex-1 h-3 bg-slate-200/70 rounded-sm overflow-hidden">
                     <div
                       className="h-full bg-emerald-600 transition-all duration-150"
@@ -586,7 +586,7 @@ export default function Tab1Triangle({
                   </span>
                 </div>
                 <div className="flex items-center gap-2 text-xs">
-                  <span className="w-24 text-blue-700 font-semibold shrink-0">Hypotenus</span>
+                  <span className="w-20 sm:w-24 text-blue-700 font-semibold shrink-0">Hypotenus</span>
                   <div className="flex-1 h-3 bg-slate-200/70 rounded-sm overflow-hidden">
                     <div
                       className="h-full bg-blue-600 transition-all duration-150"
@@ -641,7 +641,7 @@ export default function Tab1Triangle({
               {/* Visual Ratio Bar */}
               <div className="mt-3 space-y-1.5">
                 <div className="flex items-center gap-2 text-xs">
-                  <span className="w-24 text-orange-700 font-semibold shrink-0">Hosliggende</span>
+                  <span className="w-20 sm:w-24 text-orange-700 font-semibold shrink-0">Hosliggende</span>
                   <div className="flex-1 h-3 bg-slate-200/70 rounded-sm overflow-hidden">
                     <div
                       className="h-full bg-orange-600 transition-all duration-150"
@@ -653,7 +653,7 @@ export default function Tab1Triangle({
                   </span>
                 </div>
                 <div className="flex items-center gap-2 text-xs">
-                  <span className="w-24 text-blue-700 font-semibold shrink-0">Hypotenus</span>
+                  <span className="w-20 sm:w-24 text-blue-700 font-semibold shrink-0">Hypotenus</span>
                   <div className="flex-1 h-3 bg-slate-200/70 rounded-sm overflow-hidden">
                     <div
                       className="h-full bg-blue-600 transition-all duration-150"
@@ -708,7 +708,7 @@ export default function Tab1Triangle({
               {/* Visual Ratio Bar */}
               <div className="mt-3 space-y-1.5">
                 <div className="flex items-center gap-2 text-xs">
-                  <span className="w-24 text-emerald-700 font-semibold shrink-0">Motstående</span>
+                  <span className="w-20 sm:w-24 text-emerald-700 font-semibold shrink-0">Motstående</span>
                   <div className="flex-1 h-3 bg-slate-200/70 rounded-sm overflow-hidden">
                     <div
                       className="h-full bg-emerald-600 transition-all duration-150"
@@ -720,7 +720,7 @@ export default function Tab1Triangle({
                   </span>
                 </div>
                 <div className="flex items-center gap-2 text-xs">
-                  <span className="w-24 text-orange-700 font-semibold shrink-0">Hosliggende</span>
+                  <span className="w-20 sm:w-24 text-orange-700 font-semibold shrink-0">Hosliggende</span>
                   <div className="flex-1 h-3 bg-slate-200/70 rounded-sm overflow-hidden">
                     <div
                       className="h-full bg-orange-600 transition-all duration-150"
@@ -766,14 +766,14 @@ export default function Tab1Triangle({
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2 pt-2 border-t border-slate-100">
             {onOpenGuide && (
               <button
                 type="button"
                 onClick={onOpenGuide}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-800 cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-800 cursor-pointer whitespace-normal sm:whitespace-nowrap"
               >
-                <BookOpen className="w-3.5 h-3.5" />
+                <BookOpen className="w-3.5 h-3.5 shrink-0" />
                 <span>Les hele prinsipp-guiden</span>
               </button>
             )}
@@ -781,10 +781,10 @@ export default function Tab1Triangle({
               <button
                 type="button"
                 onClick={onGoToElectro}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 border border-blue-200 text-xs font-semibold text-blue-800 cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 py-2 rounded-lg bg-blue-50 hover:bg-blue-100 border border-blue-200 text-xs font-semibold text-blue-800 cursor-pointer whitespace-normal sm:whitespace-nowrap"
               >
                 <span>Gå til Elektro-simulatoren</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-3.5 h-3.5 shrink-0" />
               </button>
             )}
           </div>

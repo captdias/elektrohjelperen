@@ -588,20 +588,20 @@ export default function Tab2FormulaHelper({ onOpenSimulator }: Tab2FormulaHelper
   ];
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
       {/* Left: Selector & Inputs (5 cols) */}
-      <div className="lg:col-span-5 bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-5">
+      <div className="lg:col-span-5 bg-white border border-slate-200 rounded-xl p-3.5 sm:p-6 space-y-5">
         <div>
-          <h2 className="text-xl font-bold text-slate-900">
+          <h2 className="text-lg sm:text-xl font-bold text-slate-900">
             1. Velg TO ting du kjenner
           </h2>
-          <p className="text-sm text-slate-600 mt-0.5">
+          <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
             Kryss av de to opplysningene som står i oppgaven og skriv inn tallene.
           </p>
           <button
             type="button"
             onClick={() => setSelected(['opp', 'hyp'])}
-            className={`mt-3 w-full px-3 py-2 rounded-lg text-xs font-semibold border transition-all cursor-pointer text-left flex items-center justify-between ${
+            className={`mt-3 w-full min-h-[44px] px-3 py-2 rounded-lg text-xs font-semibold border transition-all cursor-pointer text-left flex flex-wrap items-center justify-between gap-1.5 ${
               target === 'angle'
                 ? 'bg-purple-50 border-purple-300 text-purple-900'
                 : 'bg-slate-50 border-slate-200 hover:bg-slate-100 text-slate-700'
@@ -629,10 +629,10 @@ export default function Tab2FormulaHelper({ onOpenSimulator }: Tab2FormulaHelper
                     type="button"
                     onClick={() => toggleKnown(item.key)}
                     aria-pressed={isChecked}
-                    className="flex items-center gap-3 text-left cursor-pointer flex-1 py-1"
+                    className="flex items-center gap-3 text-left cursor-pointer flex-1 min-h-[44px] py-1"
                   >
                     <span
-                      className={`w-5 h-5 rounded flex items-center justify-center border transition-colors shrink-0 ${
+                      className={`w-6 h-6 rounded flex items-center justify-center border transition-colors shrink-0 ${
                         isChecked
                           ? 'bg-slate-900 border-slate-900 text-white'
                           : 'bg-white border-slate-300'
@@ -659,7 +659,7 @@ export default function Tab2FormulaHelper({ onOpenSimulator }: Tab2FormulaHelper
                           }))
                         }
                         placeholder={item.placeholder}
-                        className="w-24 px-2.5 py-1.5 text-right font-mono font-semibold text-slate-900 bg-white border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-slate-900 tabular-nums"
+                        className="w-24 min-h-[44px] px-2.5 py-1.5 text-base text-right font-mono font-semibold text-slate-900 bg-white border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-slate-900 tabular-nums"
                       />
                       {item.unit && (
                         <span className="text-sm font-semibold text-slate-600 w-3">
@@ -688,7 +688,7 @@ export default function Tab2FormulaHelper({ onOpenSimulator }: Tab2FormulaHelper
                     key={t}
                     type="button"
                     onClick={() => setPreferredTarget(t)}
-                    className={`px-3 py-2.5 rounded-lg text-sm font-semibold border transition-all cursor-pointer whitespace-nowrap ${
+                    className={`min-h-[44px] px-3 py-2.5 rounded-lg text-sm font-semibold border transition-all cursor-pointer whitespace-normal leading-tight ${
                       active
                         ? 'bg-slate-900 text-white border-slate-900'
                         : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
@@ -719,19 +719,19 @@ export default function Tab2FormulaHelper({ onOpenSimulator }: Tab2FormulaHelper
                   solution ? solution.triHyp : 50
                 )
               }
-              className="w-full inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap"
+              className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-normal sm:whitespace-nowrap"
             >
               <span>Test denne trekanten i simulatoren</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4 shrink-0" />
             </button>
           )}
         </div>
       </div>
 
       {/* Right: Highlighted Formula, Step-by-Step, Calculator Guide (7 cols) */}
-      <div className="lg:col-span-7 space-y-5">
+      <div className="lg:col-span-7 space-y-4 sm:space-y-5">
         {/* 3 Formula Spotlight Row */}
-        <div className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6">
+        <div className="bg-white border border-slate-200 rounded-xl p-3.5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
             <h3 className="text-lg font-bold text-slate-900">
               {target === 'angle'
@@ -825,7 +825,7 @@ export default function Tab2FormulaHelper({ onOpenSimulator }: Tab2FormulaHelper
           </div>
         ) : solution ? (
           <>
-            <div className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-4">
+            <div className="bg-white border border-slate-200 rounded-xl p-3.5 sm:p-6 space-y-4">
               <h3 className="text-lg font-bold text-slate-900">
                 Slik snur du formelen steg-for-steg
               </h3>
@@ -836,9 +836,9 @@ export default function Tab2FormulaHelper({ onOpenSimulator }: Tab2FormulaHelper
                   <span className="w-6 h-6 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
                     1
                   </span>
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-xs font-semibold text-slate-500">Start med formelen</p>
-                    <div className="mt-1 flex items-center gap-2 font-mono text-base font-bold text-slate-900">
+                    <div className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 font-mono text-sm sm:text-base font-bold text-slate-900">
                       <span>{solution.baseFormula.left} =</span>
                       <span className={getColorClass(solution.baseFormula.numKey)}>
                         {solution.baseFormula.numLabel}
@@ -856,9 +856,9 @@ export default function Tab2FormulaHelper({ onOpenSimulator }: Tab2FormulaHelper
                   <span className="w-6 h-6 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
                     2
                   </span>
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-xs font-semibold text-slate-500">Sett inn tallene du kjenner</p>
-                    <p className="mt-1 font-mono text-base font-bold text-slate-900 tabular-nums">
+                    <p className="mt-1 font-mono text-sm sm:text-base font-bold text-slate-900 tabular-nums break-words">
                       {solution.step2}
                     </p>
                   </div>
@@ -869,18 +869,18 @@ export default function Tab2FormulaHelper({ onOpenSimulator }: Tab2FormulaHelper
                   <span className="w-6 h-6 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
                     3
                   </span>
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-xs font-semibold text-slate-500">{solution.step3Title}</p>
-                    <p className="mt-1 font-mono text-base font-bold text-slate-900 tabular-nums">
+                    <p className="mt-1 font-mono text-sm sm:text-base font-bold text-slate-900 tabular-nums break-words">
                       {solution.step3Expr}
                     </p>
                   </div>
                 </div>
 
                 {/* Step 4 (Final Answer) */}
-                <div className="flex items-center justify-between gap-3 p-4 rounded-lg bg-slate-900 text-white">
+                <div className="flex flex-wrap items-center justify-between gap-2 p-4 rounded-lg bg-slate-900 text-white">
                   <span className="text-sm font-semibold text-slate-300">Ferdig utregnet svar</span>
-                  <span className="font-mono text-2xl font-bold tabular-nums">
+                  <span className="font-mono text-xl sm:text-2xl font-bold tabular-nums">
                     {solution.step4}
                   </span>
                 </div>
@@ -888,7 +888,7 @@ export default function Tab2FormulaHelper({ onOpenSimulator }: Tab2FormulaHelper
             </div>
 
             {/* Calculator Button Guide */}
-            <div className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6">
+            <div className="bg-white border border-slate-200 rounded-xl p-3.5 sm:p-6">
               <div className="flex items-center gap-2.5 mb-2">
                 <Calculator className="w-5 h-5 text-slate-700" />
                 <h3 className="text-lg font-bold text-slate-900">

@@ -175,19 +175,19 @@ export default function Tab3PowerTriangle({
   const efficiencyPct = Math.round(cosPhi * 100);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       {/* Control Bar: Slider + Real-world Scenarios */}
-      <div className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+      <div className="bg-white border border-slate-200 rounded-xl p-3.5 sm:p-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-center">
           <div className="lg:col-span-5">
-            <div className="flex items-center justify-between mb-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
               <label htmlFor="slider-phi" className="text-base font-bold text-slate-900">
                 Fasevinkel φ (fi)
               </label>
-              <div className="flex items-center gap-4 font-mono tabular-nums">
+              <div className="flex items-center gap-3 sm:gap-4 font-mono tabular-nums">
                 <span className="text-lg font-bold text-purple-700">{fmtDeg(phi)}</span>
                 <span className="text-sm text-slate-400">|</span>
-                <span className="text-base font-bold text-slate-900">
+                <span className="text-sm sm:text-base font-bold text-slate-900">
                   cos φ = <span className="text-blue-700">{fmtRatio(cosPhi)}</span>
                 </span>
               </div>
@@ -211,10 +211,10 @@ export default function Tab3PowerTriangle({
               }}
               className="w-full trig-slider"
             />
-            <div className="flex justify-between text-xs text-slate-500 mt-1.5 tabular-nums">
-              <span>0° (cos φ = 1,00)</span>
-              <span>45° (cos φ = 0,71)</span>
-              <span>75° (cos φ = 0,26)</span>
+            <div className="flex justify-between text-[11px] sm:text-xs text-slate-500 mt-1.5 tabular-nums">
+              <span>0° (1,00)</span>
+              <span>45° (0,71)</span>
+              <span>75° (0,26)</span>
             </div>
           </div>
 
@@ -222,11 +222,11 @@ export default function Tab3PowerTriangle({
             <p className="text-xs font-semibold text-slate-500 mb-2">
               Test virkelige scenarier i verkstedet:
             </p>
-            <div className="flex flex-wrap gap-2.5">
+            <div className="grid grid-cols-1 sm:flex sm:flex-wrap gap-2">
               <button
                 type="button"
                 onClick={handlePresetHeater}
-                className={`inline-flex items-center gap-2 px-3.5 py-2.5 rounded-lg text-sm font-semibold border transition-all cursor-pointer whitespace-nowrap ${
+                className={`inline-flex items-center gap-2 min-h-[44px] px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-all cursor-pointer text-left whitespace-normal sm:whitespace-nowrap ${
                   phi === 0
                     ? 'bg-orange-600 text-white border-orange-600'
                     : 'bg-slate-50 hover:bg-slate-100 text-slate-800 border-slate-200'
@@ -239,7 +239,7 @@ export default function Tab3PowerTriangle({
               <button
                 type="button"
                 onClick={handlePresetMotor}
-                className={`inline-flex items-center gap-2 px-3.5 py-2.5 rounded-lg text-sm font-semibold border transition-all cursor-pointer whitespace-nowrap ${
+                className={`inline-flex items-center gap-2 min-h-[44px] px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-all cursor-pointer text-left whitespace-normal sm:whitespace-nowrap ${
                   phi === 45
                     ? 'bg-slate-900 text-white border-slate-900'
                     : 'bg-slate-50 hover:bg-slate-100 text-slate-800 border-slate-200'
@@ -252,7 +252,7 @@ export default function Tab3PowerTriangle({
               <button
                 type="button"
                 onClick={handlePresetCapacitor}
-                className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-lg text-sm font-semibold border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 transition-all cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center gap-2 min-h-[44px] px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 transition-all cursor-pointer text-left whitespace-normal sm:whitespace-nowrap"
               >
                 <Zap className="w-4 h-4 shrink-0 text-emerald-700" />
                 <span>Koble inn kondensator (fasekompensering)</span>
@@ -264,18 +264,18 @@ export default function Tab3PowerTriangle({
       </div>
 
       {/* Split Screen: Left Power Triangle | Right Live AC Sine Wave */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-stretch">
         {/* Left: Effekttrekanten (6 cols) */}
-        <div className="lg:col-span-6 bg-white border border-slate-200 rounded-xl p-5 sm:p-6 flex flex-col justify-between">
+        <div className="lg:col-span-6 bg-white border border-slate-200 rounded-xl p-3.5 sm:p-6 flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
               <div>
-                <h2 className="text-xl font-bold text-slate-900">Effekttrekanten</h2>
-                <p className="text-sm text-slate-600">
+                <h2 className="text-lg sm:text-xl font-bold text-slate-900">Effekttrekanten</h2>
+                <p className="text-xs sm:text-sm text-slate-600">
                   Samme trekant som i matte, men nå med elektrisk effekt.
                 </p>
               </div>
-              <span className="font-mono text-sm font-bold text-slate-700 tabular-nums">
+              <span className="font-mono text-xs sm:text-sm font-bold text-slate-700 tabular-nums">
                 P fast = {fmtSide(P)} W
               </span>
             </div>
@@ -476,21 +476,21 @@ export default function Tab3PowerTriangle({
         </div>
 
         {/* Right: Live Animated Sine Wave (6 cols) */}
-        <div className="lg:col-span-6 bg-white border border-slate-200 rounded-xl p-5 sm:p-6 flex flex-col justify-between">
+        <div className="lg:col-span-6 bg-white border border-slate-200 rounded-xl p-3.5 sm:p-6 flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between gap-3 pb-3 border-b border-slate-100">
+            <div className="flex items-start sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
               <div>
-                <h2 className="text-xl font-bold text-slate-900">
+                <h2 className="text-lg sm:text-xl font-bold text-slate-900">
                   Spenning (U) og Strøm (I)
                 </h2>
-                <p className="text-sm text-slate-600">
+                <p className="text-xs sm:text-sm text-slate-600">
                   Når φ øker, blir strømmen forskjøvet etter spenningen og større for samme nytteeffekt.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setIsPlaying((p) => !p)}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-800 cursor-pointer shrink-0 whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 min-h-[44px] px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-800 cursor-pointer shrink-0 whitespace-nowrap"
               >
                 {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
                 <span>{isPlaying ? 'Pause' : 'Spill av'}</span>
@@ -661,7 +661,7 @@ export default function Tab3PowerTriangle({
               <button
                 type="button"
                 onClick={onOpenGuide}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-800 cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-800 cursor-pointer whitespace-nowrap shrink-0"
               >
                 <BookOpen className="w-3.5 h-3.5" />
                 <span>Forklaring & formler</span>

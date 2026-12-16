@@ -700,16 +700,16 @@ export default function Tab4Practice({ onOpenSimulator }: Tab4PracticeProps) {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       {/* Top Level Selector + New Task */}
-      <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div className="flex flex-wrap items-center gap-3">
-          <span className="text-sm font-semibold text-slate-700">Velg nivå:</span>
+      <div className="bg-white border border-slate-200 rounded-xl p-3.5 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
+        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+          <span className="text-sm font-semibold text-slate-700 w-full sm:w-auto">Velg nivå:</span>
           <div className="inline-flex items-center p-1 bg-slate-100 rounded-lg border border-slate-200">
             <button
               type="button"
               onClick={() => loadNewProblem('matte', topicFilter)}
-              className={`px-4 py-1.5 rounded-md text-sm font-semibold transition-all cursor-pointer whitespace-nowrap ${
+              className={`min-h-[40px] px-3.5 sm:px-4 py-1.5 rounded-md text-sm font-semibold transition-all cursor-pointer whitespace-nowrap ${
                 level === 'matte'
                   ? 'bg-white text-slate-900 shadow-xs'
                   : 'text-slate-600 hover:text-slate-900'
@@ -720,7 +720,7 @@ export default function Tab4Practice({ onOpenSimulator }: Tab4PracticeProps) {
             <button
               type="button"
               onClick={() => loadNewProblem('elektro', topicFilter)}
-              className={`px-4 py-1.5 rounded-md text-sm font-semibold transition-all cursor-pointer whitespace-nowrap ${
+              className={`min-h-[40px] px-3.5 sm:px-4 py-1.5 rounded-md text-sm font-semibold transition-all cursor-pointer whitespace-nowrap ${
                 level === 'elektro'
                   ? 'bg-white text-slate-900 shadow-xs'
                   : 'text-slate-600 hover:text-slate-900'
@@ -730,11 +730,11 @@ export default function Tab4Practice({ onOpenSimulator }: Tab4PracticeProps) {
             </button>
           </div>
 
-          <div className="inline-flex items-center p-1 bg-slate-100 rounded-lg border border-slate-200">
+          <div className="inline-flex flex-wrap items-center p-1 bg-slate-100 rounded-lg border border-slate-200">
             <button
               type="button"
               onClick={() => loadNewProblem(level, 'all')}
-              className={`px-3 py-1.5 rounded-md text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap ${
+              className={`min-h-[40px] px-3 py-1.5 rounded-md text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap ${
                 topicFilter === 'all'
                   ? 'bg-white text-slate-900 shadow-xs'
                   : 'text-slate-600 hover:text-slate-900'
@@ -745,7 +745,7 @@ export default function Tab4Practice({ onOpenSimulator }: Tab4PracticeProps) {
             <button
               type="button"
               onClick={() => loadNewProblem(level, 'inverse')}
-              className={`px-3 py-1.5 rounded-md text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap ${
+              className={`min-h-[40px] px-3 py-1.5 rounded-md text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap ${
                 topicFilter === 'inverse'
                   ? 'bg-purple-700 text-white shadow-xs'
                   : 'text-slate-600 hover:text-slate-900'
@@ -765,7 +765,7 @@ export default function Tab4Practice({ onOpenSimulator }: Tab4PracticeProps) {
         <button
           type="button"
           onClick={() => loadNewProblem(level, topicFilter)}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
         >
           <RefreshCw className="w-4 h-4" />
           <span>Ny oppgave</span>
@@ -773,21 +773,21 @@ export default function Tab4Practice({ onOpenSimulator }: Tab4PracticeProps) {
       </div>
 
       {/* Main Problem Split */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
         {/* Left: Question + Answer Input + Hints (7 cols) */}
-        <div className="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-5">
+        <div className="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-3.5 sm:p-6 space-y-5">
           <div>
             <p className="text-xs font-semibold text-slate-500">
               {level === 'matte' ? 'Grunnleggende trigonometri' : 'VG1 / VG2 Elektro'}
             </p>
-            <h2 className="text-xl font-bold text-slate-900 mt-1">{problem.title}</h2>
-            <p className="text-base text-slate-800 leading-relaxed mt-2">
+            <h2 className="text-lg sm:text-xl font-bold text-slate-900 mt-1">{problem.title}</h2>
+            <p className="text-sm sm:text-base text-slate-800 leading-relaxed mt-2">
               {problem.question}
             </p>
           </div>
 
           {/* Answer form */}
-          <form onSubmit={handleCheck} className="flex flex-wrap items-center gap-3 pt-1">
+          <form onSubmit={handleCheck} className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
             <div className="flex items-center gap-2">
               <label htmlFor="answer-input" className="text-sm font-semibold text-slate-700">
                 Ditt svar:
@@ -802,7 +802,7 @@ export default function Tab4Practice({ onOpenSimulator }: Tab4PracticeProps) {
                   if (checkState !== 'idle') setCheckState('idle');
                 }}
                 placeholder={problem.decimals === 2 ? 'f.eks. 0,71' : problem.decimals === 0 ? 'f.eks. 35' : 'f.eks. 28,7'}
-                className="w-36 px-3 py-2 font-mono text-base font-bold text-slate-900 bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900 tabular-nums"
+                className="w-32 sm:w-36 min-h-[44px] px-3 py-2 font-mono text-base font-bold text-slate-900 bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900 tabular-nums"
               />
               {problem.unit && (
                 <span className="font-mono text-sm font-bold text-slate-600">{problem.unit}</span>
@@ -811,7 +811,7 @@ export default function Tab4Practice({ onOpenSimulator }: Tab4PracticeProps) {
 
             <button
               type="submit"
-              className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap"
+              className="min-h-[44px] px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap"
             >
               Sjekk svar
             </button>
@@ -837,37 +837,37 @@ export default function Tab4Practice({ onOpenSimulator }: Tab4PracticeProps) {
           )}
 
           {/* Stepwise Hint Buttons */}
-          <div className="pt-3 border-t border-slate-100 flex flex-wrap gap-2.5">
+          <div className="pt-3 border-t border-slate-100 flex flex-wrap gap-2">
             <button
               type="button"
               onClick={() => setHintStep((s) => (s < 1 ? 1 : s))}
-              className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
+              className={`inline-flex items-center justify-center gap-2 min-h-[44px] px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-colors cursor-pointer whitespace-nowrap flex-1 sm:flex-none ${
                 hintStep >= 1
                   ? 'bg-amber-50 border-amber-300 text-amber-900'
                   : 'bg-white border-slate-200 hover:bg-slate-50 text-slate-800'
               }`}
             >
-              <Lightbulb className="w-4 h-4 text-amber-600" />
+              <Lightbulb className="w-4 h-4 text-amber-600 shrink-0" />
               <span>Hint 1: Farger og sider</span>
             </button>
 
             <button
               type="button"
               onClick={() => setHintStep(2)}
-              className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-semibold border transition-colors cursor-pointer whitespace-nowrap ${
+              className={`inline-flex items-center justify-center gap-2 min-h-[44px] px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-colors cursor-pointer whitespace-nowrap flex-1 sm:flex-none ${
                 hintStep >= 2
                   ? 'bg-amber-50 border-amber-300 text-amber-900'
                   : 'bg-white border-slate-200 hover:bg-slate-50 text-slate-800'
               }`}
             >
-              <HelpCircle className="w-4 h-4 text-amber-600" />
+              <HelpCircle className="w-4 h-4 text-amber-600 shrink-0" />
               <span>Hint 2: Hvilken formel?</span>
             </button>
 
             <button
               type="button"
               onClick={() => setShowSolution((v) => !v)}
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-semibold border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 transition-colors cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 transition-colors cursor-pointer whitespace-nowrap flex-1 sm:flex-none"
             >
               <span>{showSolution ? 'Skjul fasit' : 'Vis fasit'}</span>
             </button>
@@ -910,7 +910,7 @@ export default function Tab4Practice({ onOpenSimulator }: Tab4PracticeProps) {
         </div>
 
         {/* Right: Problem Triangle Illustration (5 cols) */}
-        <div className="lg:col-span-5 bg-white border border-slate-200 rounded-xl p-5">
+        <div className="lg:col-span-5 bg-white border border-slate-200 rounded-xl p-3.5 sm:p-5">
           <h3 className="text-base font-bold text-slate-900 mb-1">
             Tegning av oppgaven
           </h3>
@@ -920,14 +920,14 @@ export default function Tab4Practice({ onOpenSimulator }: Tab4PracticeProps) {
           <div className="bg-slate-50 border border-slate-200/80 rounded-lg overflow-hidden">
             {renderProblemTriangle()}
           </div>
-          <div className="mt-3 grid grid-cols-3 gap-2 text-xs text-center font-semibold">
-            <div className="py-1.5 px-2 rounded bg-blue-50 text-blue-700 border border-blue-200">
+          <div className="mt-3 grid grid-cols-3 gap-1.5 sm:gap-2 text-[11px] sm:text-xs text-center font-semibold">
+            <div className="py-1.5 px-1.5 sm:px-2 rounded bg-blue-50 text-blue-700 border border-blue-200">
               {level === 'matte' ? 'Blå: Hypotenus' : 'Blå: S (VA)'}
             </div>
-            <div className="py-1.5 px-2 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">
+            <div className="py-1.5 px-1.5 sm:px-2 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">
               {level === 'matte' ? 'Grønn: Motstående' : 'Grønn: Q (VAr)'}
             </div>
-            <div className="py-1.5 px-2 rounded bg-orange-50 text-orange-700 border border-orange-200">
+            <div className="py-1.5 px-1.5 sm:px-2 rounded bg-orange-50 text-orange-700 border border-orange-200">
               {level === 'matte' ? 'Oransje: Hosliggende' : 'Oransje: P (W)'}
             </div>
           </div>
@@ -964,14 +964,14 @@ export default function Tab4Practice({ onOpenSimulator }: Tab4PracticeProps) {
                   problem.angleA
                 )
               }
-              className="mt-3 w-full inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-800 text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap"
+              className="mt-3 w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-800 text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-normal sm:whitespace-nowrap text-center"
             >
               <span>
                 {level === 'matte'
                   ? 'Utforsk denne trekanten i simulatoren'
                   : 'Test denne vinkelen i elektro-simulatoren'}
               </span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4 shrink-0" />
             </button>
           )}
         </div>
